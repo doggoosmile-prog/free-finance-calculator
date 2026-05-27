@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinanzRechner.app – Kostenlose Finanz-Rechner für Deutschland</title>
+<meta name="description" content="Kostenlose Finanz-Rechner: Kreditrechner, Zinseszinsrechner, Netto-Brutto-Rechner, Mietrendite und mehr. Schnell, einfach, kostenlos.">
+<meta name="keywords" content="Kreditrechner, Zinsrechner, Netto Brutto Rechner, Mietrenditerechner, Finanzrechner kostenlos">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- AdSense Platzhalter — ersetze mit deinem echten Code -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX" crossorigin="anonymous"></script> -->
+
+<style>
+:root {
+  --bg: #F7F5F0;
+  --surface: #FFFFFF;
+  --surface2: #F0EDE6;
+  --accent: #1A5C3A;
+  --accent2: #D4A843;
+  --text: #1C1A16;
+  --muted: #7A7568;
+  --border: #E0DDD5;
+  --radius: 16px;
+  --shadow: 0 2px 20px rgba(0,0,0,0.07);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* NAV */
+nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.4rem;
+  color: var(--accent);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo span { color: var(--accent2); }
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 0.5rem;
+}
+nav ul li a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+nav ul li a:hover, nav ul li a.active {
+  background: var(--surface2);
+  color: var(--text);
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 5rem 2rem 3rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.hero-badge {
+  display: inline-block;
+  background: #E8F5EE;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 1.2rem;
+}
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+.hero p {
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 520px;
+  margin: 0 auto 2rem;
+}
+
+/* RECHNER GRID */
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+.rechner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+/* RECHNER KARTE */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(0,0,0,0.1); }
+.card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 1rem;
+}
+.card-icon.green { background: #E8F5EE; }
+.card-icon.gold { background: #FBF3E0; }
+.card-icon.blue { background: #E6F0FB; }
+.card-icon.rose { background: #FBE8EE; }
+.card h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.25rem;
+  margin-bottom: 0.3rem;
+}
+.card .desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+/* INPUTS */
+.field { margin-bottom: 1rem; }
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.field input, .field select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.field input:focus, .field select:focus { border-color: var(--accent); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* BUTTON */
+.btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  margin-top: 0.5rem;
+}
+.btn:hover { background: #154d30; }
+.btn:active { transform: scale(0.99); }
+
+/* ERGEBNIS */
+.result {
+  margin-top: 1.2rem;
+  padding: 1.2rem;
+  background: var(--surface2);
+  border-radius: 12px;
+  display: none;
+}
+.result.show { display: block; }
+.result-main {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.result-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.result-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.result-detail { font-size: 13px; }
+.result-detail span { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* AD BANNER PLATZHALTER */
+.ad-placeholder {
+  background: var(--surface2);
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 2rem 0;
+}
+.ad-placeholder strong { display: block; margin-bottom: 4px; color: var(--text); }
+
+/* INFO SECTION */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+.info-card h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+}
+.info-card p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+/* FOOTER */
+footer {
+  background: var(--text);
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding: 2.5rem 2rem;
+  font-size: 13px;
+  margin-top: 4rem;
+}
+footer a { color: rgba(255,255,255,0.7); text-decoration: none; margin: 0 0.5rem; }
+footer .footer-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.2rem;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+/* MOBILE */
+@media (max-width: 640px) {
+  nav ul { display: none; }
+  .hero { padding: 3rem 1.5rem 2rem; }
+  .section { padding: 1.5rem; }
+  .field-row { grid-template-columns: 1fr; }
+  .result-details { grid-template-columns: 1fr; }
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.card { animation: fadeUp 0.4s ease both; }
+.card:nth-child(1) { animation-delay: 0.05s; }
+.card:nth-child(2) { animation-delay: 0.1s; }
+.card:nth-child(3) { animation-delay: 0.15s; }
+.card:nth-child(4) { animation-delay: 0.2s; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">Finanz<span>Rechner</span></a>
+  <ul>
+    <li><a href="#kredit" class="active">Kredit</a></li>
+    <li><a href="#zins">Zinsen</a></li>
+    <li><a href="#gehalt">Gehalt</a></li>
+    <li><a href="#miete">Miete</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🇩🇪 Kostenlos · Keine Anmeldung</div>
+  <h1>Finanz-Rechner für <em>smarte</em> Entscheidungen</h1>
+  <p>Kreditrate berechnen, Zinsen verstehen, Gehalt netto ausrechnen — alles in Sekunden, gratis und ohne Werbung-Schranken.</p>
+</div>
+
+<div class="section">
+
+  <!-- AD PLATZHALTER OBEN -->
+  <div class="ad-placeholder">
+    <strong>Werbung</strong>
+    Hier erscheint deine Google AdSense Anzeige (728×90 Leaderboard)
+  </div>
+
+  <p class="section-label">Alle Rechner</p>
+
+  <div class="rechner-grid">
+
+    <!-- 1. KREDITRECHNER -->
+    <div class="card" id="kredit">
+      <div class="card-icon green">💳</div>
+      <h2>Kreditrechner</h2>
+      <p class="desc">Berechne deine monatliche Rate, Gesamtkosten und Zinsaufwand für jeden Kredit.</p>
+
+      <div class="field">
+        <label>Kreditsumme (€)</label>
+        <input type="number" id="k-betrag" value="20000" min="100">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Zinssatz (% p.a.)</label>
+          <input type="number" id="k-zins" value="4.5" step="0.1" min="0.1">
+        </div>
+        <div class="field">
+          <label>Laufzeit (Jahre)</label>
+          <input type="number" id="k-jahre" value="5" min="1" max="40">
+        </div>
+      </div>
+      <button class="btn" onclick="kreditRechner()">Jetzt berechnen</button>
+
+      <div class="result" id="k-result">
+        <div class="result-label">Monatliche Rate</div>
+        <div class="result-main" id="k-rate">—</div>
+        <div class="result-details">
+          <div class="result-detail"><span>Gesamtrückzahlung</span><strong id="k-gesamt">—</strong></div>
+          <div class="result-detail"><span>Zinskosten gesamt</span><strong id="k-zinsen">—</strong></div>
+          <div class="result-detail"><span>Anzahl Raten</span><strong id="k-raten">—</strong></div>
+          <div class="result-detail"><span>Eff. Jahreszins</span><strong id="k-eff">—</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. ZINSESZINSRECHNER -->
+    <div class="card" id="zins">
+      <div class="card-icon gold">📈</div>
+      <h2>Zinseszinsrechner</h2>
+      <p class="desc">Wie viel wird aus deinem Gespartem? Berechne das Endkapital mit Zinseszins-Effekt.</p>
+
+      <div class="field">
+        <label>Startkapital (€)</label>
+        <input type="number" id="z-start" value="5000" min="0">
+      </div>
+      <div class="field">
+        <label>Monatliche Sparrate (€)</label>
+        <input type="number" id="z-rate" value="200" min="0">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Zinssatz (% p.a.)</label>
+          <input type="number" id="z-zins" value="6" step="0.1" min="0">
+        </div>
+        <div class="field">
+          <label>Anlagedauer (Jahre)</label>
+          <input type="number" id="z-jahre" value="20" min="1" max="60">
+        </div>
+      </div>
+      <button class="btn" onclick="zinsRechner()">Jetzt berechnen</button>
+
+      <div class="result" id="z-result">
+        <div class="result-label">Endkapital nach <span id="z-jahre-label">—</span> Jahren</div>
+        <div class="result-main" id="z-kapital">—</div>
+        <div class="result-details">
+          <div class="result-detail"><span>Eingezahltes Kapital</span><strong id="z-eingezahlt">—</strong></div>
+          <div class="result-detail"><span>Zinsgewinne</span><strong id="z-gewinn">—</strong></div>
+          <div class="result-detail"><span>Rendite gesamt</span><strong id="z-rendite">—</strong></div>
+          <div class="result-detail"><span>Verdoppelungszeit</span><strong id="z-verdopplung">—</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. NETTO BRUTTO RECHNER -->
+    <div class="card" id="gehalt">
+      <div class="card-icon blue">💼</div>
+      <h2>Netto-Brutto-Rechner</h2>
+      <p class="desc">Berechne dein monatliches Netto-Gehalt aus dem Brutto (Vereinfachungsrechner).</p>
+
+      <div class="field">
+        <label>Bruttogehalt (€ / Monat)</label>
+        <input type="number" id="g-brutto" value="3500" min="520">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Steuerklasse</label>
+          <select id="g-klasse">
+            <option value="1">Klasse 1</option>
+            <option value="2">Klasse 2</option>
+            <option value="3">Klasse 3</option>
+            <option value="4" selected>Klasse 4</option>
+            <option value="5">Klasse 5</option>
+            <option value="6">Klasse 6</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Kirchensteuer</label>
+          <select id="g-kirche">
+            <option value="0">Nein</option>
+            <option value="0.09">Ja (9%)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn" onclick="gehaltRechner()">Jetzt berechnen</button>
+
+      <div class="result" id="g-result">
+        <div class="result-label">Netto-Gehalt / Monat (ca.)</div>
+        <div class="result-main" id="g-netto">—</div>
+        <div class="result-details">
+          <div class="result-detail"><span>Einkommensteuer</span><strong id="g-est">—</strong></div>
+          <div class="result-detail"><span>Sozialabgaben</span><strong id="g-sozial">—</strong></div>
+          <div class="result-detail"><span>Nettogehalt / Jahr</span><strong id="g-jahr">—</strong></div>
+          <div class="result-detail"><span>Abzüge gesamt</span><strong id="g-abzug">—</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. MIETRENDITE RECHNER -->
+    <div class="card" id="miete">
+      <div class="card-icon rose">🏠</div>
+      <h2>Mietrendite-Rechner</h2>
+      <p class="desc">Lohnt sich die Immobilie als Kapitalanlage? Berechne Brutto- und Nettomietrendite.</p>
+
+      <div class="field">
+        <label>Kaufpreis Immobilie (€)</label>
+        <input type="number" id="m-preis" value="350000" min="1000">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Jahreskaltmiete (€)</label>
+          <input type="number" id="m-miete" value="12000" min="0">
+        </div>
+        <div class="field">
+          <label>Nebenkosten (% vom Preis)</label>
+          <input type="number" id="m-nk" value="10" step="0.5" min="0" max="20">
+        </div>
+      </div>
+      <div class="field">
+        <label>Jährl. Verwaltungskosten (€)</label>
+        <input type="number" id="m-kosten" value="1500" min="0">
+      </div>
+      <button class="btn" onclick="mieteRechner()">Jetzt berechnen</button>
+
+      <div class="result" id="m-result">
+        <div class="result-label">Netto-Mietrendite p.a.</div>
+        <div class="result-main" id="m-rendite">—</div>
+        <div class="result-details">
+          <div class="result-detail"><span>Brutto-Mietrendite</span><strong id="m-brutto">—</strong></div>
+          <div class="result-detail"><span>Gesamtinvestition</span><strong id="m-invest">—</strong></div>
+          <div class="result-detail"><span>Monatlicher Cashflow</span><strong id="m-cash">—</strong></div>
+          <div class="result-detail"><span>Break-even (Jahre)</span><strong id="m-break">—</strong></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- AD MITTE -->
+  <div class="ad-placeholder">
+    <strong>Werbung</strong>
+    Hier erscheint deine Google AdSense Anzeige (300×250 Rectangle)
+  </div>
+
+  <!-- INFO SECTION -->
+  <p class="section-label">Wissenswertes</p>
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>🏦 Wie funktioniert Zinseszins?</h3>
+      <p>Zinseszins bedeutet: Zinsen werden auf das Kapital plus bereits erhaltene Zinsen berechnet. Mit der Zeit wächst dein Geld dadurch exponentiell — je früher du anfängst, desto größer der Effekt.</p>
+    </div>
+    <div class="info-card">
+      <h3>📊 Was ist eine gute Mietrendite?</h3>
+      <p>Eine Netto-Mietrendite von 4–6% gilt in Deutschland als solide. In Großstädten sind 2–3% üblich. Unter 2% lohnt sich die Investition oft nicht gegenüber anderen Anlagen.</p>
+    </div>
+    <div class="info-card">
+      <h3>💡 Kredit: Worauf achten?</h3>
+      <p>Vergleiche immer den effektiven Jahreszins, nicht nur den Nominalzins. Sondertilgungsoptionen können die Gesamtkosten erheblich senken. Faustregel: Rate maximal 35% des Nettoeinkommens.</p>
+    </div>
+    <div class="info-card">
+      <h3>💼 Steuerklassen im Überblick</h3>
+      <p>Klasse 1: Ledig. Klasse 3: Verheiratet, Alleinverdiener (niedrigste Abzüge). Klasse 5: Verheiratet, Geringverdiener-Partner. Klasse 6: Zweit- und Drittjobs (höchste Abzüge).</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-logo">FinanzRechner</div>
+  <p>Alle Berechnungen sind Näherungswerte und dienen nur zur Orientierung. Kein Ersatz für professionelle Finanzberatung.</p>
+  <p style="margin-top:0.8rem;">
+    <a href="#">Impressum</a>
+    <a href="#">Datenschutz</a>
+    <a href="#">Kontakt</a>
+  </p>
+  <p style="margin-top:1rem; font-size:11px;">© 2026 FinanzRechner · Alle Rechte vorbehalten</p>
+</footer>
+
+<script>
+// Hilfsfunktion: Zahl formatieren
+function eur(n) {
+  return new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 2 }).format(n);
+}
+function pct(n) {
+  return n.toFixed(2).replace('.', ',') + ' %';
+}
+
+// 1. KREDITRECHNER
+function kreditRechner() {
+  const P = parseFloat(document.getElementById('k-betrag').value);
+  const r = parseFloat(document.getElementById('k-zins').value) / 100 / 12;
+  const n = parseInt(document.getElementById('k-jahre').value) * 12;
+  if (!P || !r || !n) return;
+
+  const rate = r === 0 ? P / n : P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+  const gesamt = rate * n;
+  const zinsen = gesamt - P;
+
+  document.getElementById('k-rate').textContent = eur(rate);
+  document.getElementById('k-gesamt').textContent = eur(gesamt);
+  document.getElementById('k-zinsen').textContent = eur(zinsen);
+  document.getElementById('k-raten').textContent = n + ' Monate';
+  document.getElementById('k-eff').textContent = pct(parseFloat(document.getElementById('k-zins').value));
+
+  const res = document.getElementById('k-result');
+  res.classList.add('show');
+  res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// 2. ZINSESZINSRECHNER
+function zinsRechner() {
+  const start = parseFloat(document.getElementById('z-start').value) || 0;
+  const monat = parseFloat(document.getElementById('z-rate').value) || 0;
+  const zins = parseFloat(document.getElementById('z-zins').value) / 100 / 12;
+  const jahre = parseInt(document.getElementById('z-jahre').value);
+  const n = jahre * 12;
+
+  let kapital = start;
+  for (let i = 0; i < n; i++) {
+    kapital = kapital * (1 + zins) + monat;
+  }
+  const eingezahlt = start + monat * n;
+  const gewinn = kapital - eingezahlt;
+  const rendite = ((kapital / eingezahlt) - 1) * 100;
+  const verdopplung = Math.log(2) / Math.log(1 + parseFloat(document.getElementById('z-zins').value) / 100);
+
+  document.getElementById('z-jahre-label').textContent = jahre;
+  document.getElementById('z-kapital').textContent = eur(kapital);
+  document.getElementById('z-eingezahlt').textContent = eur(eingezahlt);
+  document.getElementById('z-gewinn').textContent = eur(gewinn);
+  document.getElementById('z-rendite').textContent = pct(rendite);
+  document.getElementById('z-verdopplung').textContent = verdopplung.toFixed(1).replace('.', ',') + ' Jahre';
+
+  const res = document.getElementById('z-result');
+  res.classList.add('show');
+  res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// 3. NETTO-BRUTTO-RECHNER (vereinfacht, Richtwerte 2024/2025)
+function gehaltRechner() {
+  const brutto = parseFloat(document.getElementById('g-brutto').value);
+  const klasse = parseInt(document.getElementById('g-klasse').value);
+  const kirche = parseFloat(document.getElementById('g-kirche').value);
+
+  // Sozialabgaben (AN-Anteil, ca. 2025)
+  const kv = brutto * 0.073;     // Krankenversicherung ~7.3%
+  const rv = brutto * 0.093;     // Rentenversicherung ~9.3%
+  const av = brutto * 0.013;     // Arbeitslosenversicherung ~1.3%
+  const pv = brutto * 0.018;     // Pflegeversicherung ~1.8%
+  const sozial = kv + rv + av + pv;
+  const zvE = (brutto - sozial) * 12;  // zu versteuerndes Einkommen (Jahr)
+
+  // Steuerfaktor je Klasse (stark vereinfacht)
+  const faktorMap = { 1: 1.0, 2: 0.95, 3: 0.65, 4: 1.0, 5: 1.4, 6: 1.6 };
+  const f = faktorMap[klasse] || 1.0;
+
+  let estJahr = 0;
+  if (zvE > 11604) {
+    const y = (zvE - 11604) / 10000;
+    estJahr = Math.max(0, (979.18 * y + 1400) * y) * f;
+    if (zvE > 66760) estJahr = (zvE * 0.42 - 10602) * f;
+    if (zvE > 277825) estJahr = (zvE * 0.45 - 18936) * f;
+  }
+  const soli = estJahr > 18130 ? estJahr * 0.055 : 0;
+  const kircheSt = estJahr * kirche;
+  const estMonat = (estJahr + soli + kircheSt) / 12;
+  const abzug = sozial + estMonat;
+  const netto = brutto - abzug;
+
+  document.getElementById('g-netto').textContent = eur(netto);
+  document.getElementById('g-est').textContent = eur(estMonat);
+  document.getElementById('g-sozial').textContent = eur(sozial);
+  document.getElementById('g-jahr').textContent = eur(netto * 12);
+  document.getElementById('g-abzug').textContent = eur(abzug);
+
+  const res = document.getElementById('g-result');
+  res.classList.add('show');
+  res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// 4. MIETRENDITE
+function mieteRechner() {
+  const preis = parseFloat(document.getElementById('m-preis').value);
+  const miete = parseFloat(document.getElementById('m-miete').value);
+  const nk = parseFloat(document.getElementById('m-nk').value) / 100;
+  const kosten = parseFloat(document.getElementById('m-kosten').value);
+
+  const invest = preis * (1 + nk);
+  const bruttoRendite = (miete / invest) * 100;
+  const nettoRendite = ((miete - kosten) / invest) * 100;
+  const cashflow = (miete - kosten) / 12;
+  const breakEven = invest / miete;
+
+  document.getElementById('m-rendite').textContent = pct(nettoRendite);
+  document.getElementById('m-brutto').textContent = pct(bruttoRendite);
+  document.getElementById('m-invest').textContent = eur(invest);
+  document.getElementById('m-cash').textContent = eur(cashflow);
+  document.getElementById('m-break').textContent = breakEven.toFixed(1).replace('.', ',') + ' Jahre';
+
+  const res = document.getElementById('m-result');
+  res.classList.add('show');
+  res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// SMOOTH SCROLL für Nav-Links
+document.querySelectorAll('nav a').forEach(a => {
+  a.addEventListener('click', e => {
+    const href = a.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      e.preventDefault();
+      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.querySelectorAll('nav a').forEach(x => x.classList.remove('active'));
+      a.classList.add('active');
+    }
+  });
+});
+</script>
+</body>
+</html>
